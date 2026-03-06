@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İrem’in Tarifleri</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">İrem’in Tarifleri</div>
+
+    <nav class="menu">
+      <a href="#">Tarifler</a>
+      <a href="#">Kategoriler</a>
+      <a href="#">Hakkımda</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Minimal • Sağlıklı • Pratik</h1>
+    <p>Her gün bir yeni tarif ✨ </p>
+
+    <div class="hero-actions">
+      <input class="search" placeholder="Tarif ara (ör. yulaf, salata, smoothie)" />
+      <button class="primary" onclick="mesaj()">Ara</button>
+    </div>
+  </section>
+
+  <main class="container">
+    <h2 class="section-title">Yeni Tarifler</h2>
+    <div class="filters">
+  <button onclick="filterRecipes('all')">Hepsi</button>
+  <button onclick="filterRecipes('Kahvaltı')">Kahvaltı</button>
+  <button onclick="filterRecipes('Tatlı')">Tatlı</button>
+  <button onclick="filterRecipes('Smoothie')">Smoothie</button>
+    </div>
+
+    <section class="grid">
+<article class="card" data-category="Kahvaltı">
+  <a class="card-link" href="tarif.html">
+    <img src="muzlupancake.jpg" alt="Tarif görseli" />
+    <div class="card-body">
+      <div class="tag">Kahvaltı</div>
+      <h3>Yulaflı Muzlu Pankek</h3>
+      <p>3 malzemeli, şekersiz, 10 dakikada hazır.</p>
+      <div class="recipe-info">
+     ⏱ 10 dk • 🔥 180 kcal • 🥗 Sağlıklı
+</div>
+    </div>
+  </a>
+</article>
+
+      <article class="card" data-category="Öğle">
+        <img src="proteinsalatası.jpg" alt="Tarif görseli" style="aspect-ratio: 5 / 4;" />
+        <div class="card-body">
+          <div class="tag">Öğle</div>
+          <h3>Protein Salatası</h3>
+          <p>Tavuk / nohut opsiyonlu, tok tutan pratik salata.</p>
+        </div>
+      </article>
+      <article class="card" data-category="Smoothie">
+         <img src="smoothie.jpg" alt="Tarif görseli" />
+         <div class="card-body">
+         <div class="tag">Smoothie</div>
+         <h3>Çilekli Protein Smoothie</h3>
+         <p>Çilek, yoğurt ve protein tozu ile 5 dakikalık enerji içeceği.</p>
+       </div>
+      </article>
+      <article class="card" data-category="Tatlı">
+        <img src="fit puding.jpg" alt="Tarif görseli" style="aspect-ratio: 3 / 4;"/>
+        <div class="card-body">
+          <div class="tag">Tatlı</div>
+          <h3>Şekersiz Fit Puding</h3>
+          <p>Kakao + yoğurt + bal/stevia ile hafif tatlı.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+<script>
+function mesaj() {
+  alert("Arama özelliğini bir sonraki adımda yapacağız 🙂");
+}
+
+function filterRecipes(category) {
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    const cardCategory = card.getAttribute("data-category");
+
+    if (category === "all" || cardCategory === category) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+</script>
+</body>
+</html>
